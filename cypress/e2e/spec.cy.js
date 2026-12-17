@@ -12,7 +12,7 @@ const  selectorlist  = {
   }
 describe('teste login', () => {
   it(' login com sucesso', () => {
-    cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
+    cy.visit('/auth/login')
     cy.get(selectorlist.usernamefield).type(userdata.userSuccess.username)
     cy.get(selectorlist.passwordfield).type(userdata.userSuccess.password)
     cy.get(selectorlist.submitbutton).click()
@@ -21,7 +21,7 @@ describe('teste login', () => {
     cy.get(selectorlist.dashboardMenuItem).click()
   })
   it('login com falha', () => {
-    cy.visit('https://opensource-demo.orangehrmlive.com/web/index.php/auth/login')
+    cy.visit('auth/login')
     cy.get(selectorlist.usernamefield).type(userdata.userfail.username)
     cy.get(selectorlist.passwordfield).type(userdata.userfail.password)
     cy.get(selectorlist.submitbutton).click()
